@@ -1,0 +1,4 @@
+split,images,total_objects,green_immature_objects,pale_pink_objects,pink_turns_purple_objects,fully_ripe_objects,over_ripe_objects
+train,360,21127,14358,514,620,4898,737
+val,77,4543,3086,111,131,1060,155
+test,77,4525,3081,111,132,1044,157
