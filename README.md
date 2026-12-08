@@ -16,10 +16,7 @@ See `CHANGELOG.md` for what changed from v1.
 
 ## Data access
 
-The image/mask dataset is hosted separately and should be cited through its DOI.
-
-- Temporary institutional review folder: https://kuacae-my.sharepoint.com/:f:/g/personal/iyyakutti_ganapathi_ku_ac_ae/IgA50zXBVJdqS7uqbg0ZaHjCAUUEo0-4_MDTx5-sVKXWIkI
-- Release v2.0 DOI: [[DOI]]
+The images, masks and annotations are not stored in this repository. The dataset accompanies a Data Descriptor that is currently under consideration at *Scientific Data*. Until the article is published, the data are available on request from the corresponding author, Yusra Abdulrahman (yusra.abdulrahman@ku.ac.ae). After publication, release v2.0 will be openly available on Figshare under a CC BY 4.0 licence, and its DOI will be added here.
 
 ## Repository contents
 

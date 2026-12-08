@@ -1,23 +1,22 @@
 # Data Access
 
-The full image and mask dataset is not stored in this GitHub repository.
+The images, masks and annotations of B2D-Ripe are not stored in this GitHub repository.
 
-Institutional drive download/review folder:
+The dataset accompanies a Data Descriptor that is currently under consideration at *Scientific Data*. Until the article is published, the data are available on request from the corresponding author, Yusra Abdulrahman (yusra.abdulrahman@ku.ac.ae). After publication, release v2.0 will be openly available on Figshare under a CC BY 4.0 licence, and its DOI will be added here.
 
-https://kuacae-my.sharepoint.com/:f:/g/personal/iyyakutti_ganapathi_ku_ac_ae/IgA50zXBVJdqS7uqbg0ZaHjCAUUEo0-4_MDTx5-sVKXWIkI
-
-Download the primary real dataset archive:
+Release v2.0 is a single folder, `B2D_v2.0/`, containing:
 
 ```text
-blueberry_ripeness_real_curated_dataset_v1.zip
+B2D_v2.0/
+  README.md          contents and usage
+  SHA256SUMS.txt     checksum of every file
+  dataset/           images, semantic / binary / overall masks, YOLO labels
+  annotations/       CVAT polygons (primary record), COCO and YOLO exports
+  metadata/          manifest, per-berry instance table, counts, class map
+  splits/            group-separated split (and the original v1 split)
+  annotation_audit/  60-image independent re-annotation and agreement results
+  docs/              annotation guide
+  figures/, reports/ validation figures and results
 ```
 
-Optional supplement:
-
-```text
-blueberry_ripeness_training_only_natural_synthetic_augmentation_v1.zip
-```
-
-The optional synthetic archive is provided only for training augmentation experiments. It should not be treated as additional independent real data.
-
-The data repository also includes `SHA256SUMS.txt`, which can be used to verify that downloaded archives match the deposited files.
+Use `SHA256SUMS.txt` to check that the downloaded files match the deposited release.

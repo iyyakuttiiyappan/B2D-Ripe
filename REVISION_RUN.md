@@ -8,13 +8,13 @@ then put the `revision_results` folder (or `revision_results.zip`) back into
 
 | Folder | Contents |
 | --- | --- |
-| `Blueberry-Ripeness-Dataset/` | Your code repository on a new branch, `revision-v2`, with the fixes |
+| `B2D-Ripe/` | Your code repository on a new branch, `revision-v2`, with the fixes |
 | `annotations_cvat/` | The vendor's two original CVAT XML files (all 514 images, polygons) |
 | `release_v2_metadata/` | New release files: per-berry instance table and counts with and without small berries |
 
 ## 1. Copy and set up (once)
 
-Copy this whole folder to the GPU machine. In a terminal, inside `Blueberry-Ripeness-Dataset`:
+Copy this whole folder to the GPU machine. In a terminal, inside `B2D-Ripe`:
 
 ```bash
 python -m venv .venv
@@ -39,7 +39,7 @@ overall (roughly 1% in video frames, 4% in phone photos and 10% in drone frames)
 
 ## 3. Quick check (10 to 20 minutes)
 
-Replace the path, then run from inside `Blueberry-Ripeness-Dataset`:
+Replace the path, then run from inside `B2D-Ripe`:
 
 ```bash
 python scripts/run_revision_experiments.py --quick \
@@ -83,7 +83,7 @@ number should be 0.
 
 ## 5. Build the v2 data release (for Figshare)
 
-After the experiments, the v2 masks are in `Blueberry-Ripeness-Dataset/outputs/revision/v2_masks`.
+After the experiments, the v2 masks are in `B2D-Ripe/outputs/revision/v2_masks`.
 To build the full v2 release folder with the usual release script:
 
 ```bash
