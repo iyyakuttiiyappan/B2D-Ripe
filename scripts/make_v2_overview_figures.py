@@ -66,7 +66,7 @@ def main() -> None:
     ax.legend(frameon=False, fontsize=7); ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(); fig.savefig(out / "Figure6_v2_split_distribution.png"); plt.close(fig)
 
-    # Figure 8: (a) per-class IoU vs annotator ceiling, (b) counts
+    # Figure 8: (a) per-class IoU with inter-annotator agreement as a reference, (b) counts
     pc = pd.read_csv(res / "segmentation_per_class.csv"); pc = pc[pc.split == "group_v2"].set_index("class_name")
     audit = json.load(open(a.audit))["all"]["pixel_iou_per_class_512"]
     pred = pd.read_csv(res / "count_predictions_group_v2_seed42.csv")

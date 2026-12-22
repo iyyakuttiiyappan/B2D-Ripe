@@ -1,0 +1,86 @@
+{
+ "smartphone": {
+  "images": 35,
+  "original_berries": 2267,
+  "reannotated_berries": 2152,
+  "matched_iou50": 1953,
+  "recall_of_original": 0.861,
+  "precision_vs_original": 0.908,
+  "median_mask_iou_matched": 0.927,
+  "class_agreement_matched": 0.958,
+  "cohen_kappa_matched": 0.911,
+  "positive_agreement_per_class": {
+   "green_immature": 0.991,
+   "pale_pink": 0.741,
+   "pink_turns_purple": 0.508,
+   "fully_ripe": 0.946,
+   "over_ripe": 0.067
+  },
+  "pixel_iou_per_class_512": {
+   "green_immature": 0.842,
+   "pale_pink": 0.584,
+   "pink_turns_purple": 0.365,
+   "fully_ripe": 0.834,
+   "over_ripe": 0.044
+  },
+  "pixel_fg_miou_512": 0.534,
+  "count_icc_a1": 0.979,
+  "mean_count_difference_re_minus_orig": -3.3
+ },
+ "video_frame": {
+  "images": 25,
+  "original_berries": 4358,
+  "reannotated_berries": 3311,
+  "matched_iou50": 3009,
+  "recall_of_original": 0.69,
+  "precision_vs_original": 0.909,
+  "median_mask_iou_matched": 0.915,
+  "class_agreement_matched": 0.938,
+  "cohen_kappa_matched": 0.813,
+  "positive_agreement_per_class": {
+   "green_immature": 0.992,
+   "pale_pink": 0.651,
+   "pink_turns_purple": 0.757,
+   "fully_ripe": 0.802,
+   "over_ripe": 0.38
+  },
+  "pixel_iou_per_class_512": {
+   "green_immature": 0.825,
+   "pale_pink": 0.49,
+   "pink_turns_purple": 0.617,
+   "fully_ripe": 0.587,
+   "over_ripe": 0.247
+  },
+  "pixel_fg_miou_512": 0.553,
+  "count_icc_a1": 0.458,
+  "mean_count_difference_re_minus_orig": -41.9
+ },
+ "all": {
+  "images": 60,
+  "original_berries": 6625,
+  "reannotated_berries": 5463,
+  "matched_iou50": 4962,
+  "recall_of_original": 0.749,
+  "precision_vs_original": 0.908,
+  "median_mask_iou_matched": 0.92,
+  "class_agreement_matched": 0.946,
+  "cohen_kappa_matched": 0.864,
+  "positive_agreement_per_class": {
+   "green_immature": 0.991,
+   "pale_pink": 0.686,
+   "pink_turns_purple": 0.69,
+   "fully_ripe": 0.892,
+   "over_ripe": 0.336
+  },
+  "pixel_iou_per_class_512": {
+   "green_immature": 0.832,
+   "pale_pink": 0.542,
+   "pink_turns_purple": 0.51,
+   "fully_ripe": 0.766,
+   "over_ripe": 0.192
+  },
+  "pixel_fg_miou_512": 0.568,
+  "count_icc_a1": 0.862,
+  "mean_count_difference_re_minus_orig": -19.4
+ }
+}

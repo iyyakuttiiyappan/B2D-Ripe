@@ -16,7 +16,7 @@ See `CHANGELOG.md` for what changed from v1.
 
 ## Data access
 
-The images, masks and annotations are not stored in this repository. The dataset accompanies a Data Descriptor that is currently under consideration at *Scientific Data*. Until the article is published, the data are available on request from the corresponding author, Yusra Abdulrahman (yusra.abdulrahman@ku.ac.ae). After publication, release v2.0 will be openly available on Figshare under a CC BY 4.0 licence, and its DOI will be added here.
+The images, masks and annotations are not stored in this repository. Release v2.0 is openly available on Figshare under a CC BY 4.0 licence: https://doi.org/10.6084/m9.figshare.35249137. Every file is listed with its SHA-256 checksum in `SHA256SUMS.txt` of the release.
 
 ## Repository contents
 
@@ -28,9 +28,10 @@ metadata_examples/    Schema examples and compact metadata tables
 scripts/              Release building, splitting, export, training and figure scripts
 splits/               Group-separated split (v2) with capture groups
 src/                  Python package used by the training scripts
+validation/           Mask verification and annotation-agreement outputs for release v2.0
 CHANGELOG.md          Changes in v2.0
 RUNNING_THE_CODE.md   Original step-by-step instructions (v1)
-REVISION_RUN.md       How to rerun every v2 experiment
+REVISION_RUN.md       How to verify the released masks and rerun every v2 baseline
 requirements.txt      Python dependencies
 ```
 
@@ -43,22 +44,23 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 ```
 
-Download release v2.0, then rerun every baseline in the Data Descriptor:
+Download release v2.0, check that its masks match the polygons, then rerun every baseline in the Data Descriptor:
 
 ```bash
-python scripts/run_revision_experiments.py \
-  --release-root <B2D_v2.0> \
-  --cvat-xml <B2D_v2.0>/annotations/cvat/Data16march2026_Output.xml <B2D_v2.0>/annotations/cvat/Frames_Set_1_Updated_24042026.xml \
-  --results-dir results
+python scripts/verify_release_masks.py --release-root <B2D_v2.0> --out results/mask_verification
+python scripts/run_revision_experiments.py --release-root <B2D_v2.0> --results-dir results
 ```
 
-Add `--quick` for a short check that everything runs. Finished runs are skipped if the command is restarted.
+Add `--quick` to the second command for a short check that everything runs. Finished runs are skipped if the command is restarted.
+
+The runner trains and evaluates on the masks distributed in the release and reads the two splits from the release: the recommended group-separated split from `splits/group_split_v2.csv` (manifest column `split`) and the original v1 partition from `splits/original_v1/` (manifest column `split_v1`). See `REVISION_RUN.md` for details.
 
 ## Rebuilding the release from the polygons
 
 | Step | Script |
 |---|---|
 | Masks and counts from CVAT polygons | `scripts/build_masks_from_polygons.py` |
+| Check released masks and counts against the polygons | `scripts/verify_release_masks.py` |
 | Per-berry table (small and duplicate flags) | `scripts/build_instance_table.py` |
 | Group-separated split | `scripts/group_split.py` |
 | COCO and YOLO export | `scripts/export_coco_yolo_from_polygons.py` |
@@ -67,4 +69,4 @@ Add `--quick` for a short check that everything runs. Finished runs are skipped 
 
 ## Citation
 
-Please cite the accompanying Scientific Data Data Descriptor and the dataset DOI after publication.
+Please cite the accompanying Scientific Data Data Descriptor and the dataset (https://doi.org/10.6084/m9.figshare.35249137).

@@ -1,0 +1,22 @@
+{
+ "checksum_files": 4690,
+ "checksum_failures": 0,
+ "checksum_failure_examples": [],
+ "images_checked": 514,
+ "images_in_counts_table": 514,
+ "mismatching_pixels": {
+  "green_immature_mask_vs_polygons_px": 0,
+  "pale_pink_mask_vs_polygons_px": 0,
+  "pink_turns_purple_mask_vs_polygons_px": 0,
+  "fully_ripe_mask_vs_polygons_px": 0,
+  "over_ripe_mask_vs_polygons_px": 0,
+  "overall_vs_polygons_px": 0,
+  "semantic_vs_polygons_px": 0,
+  "semantic_vs_released_class_masks_px": 0,
+  "overall_vs_union_of_class_masks_px": 0
+ },
+ "images_with_any_pixel_mismatch": 0,
+ "images_with_count_mismatch": 0,
+ "berries_from_polygons": 30181,
+ "duplicates_dropped": 15
+}

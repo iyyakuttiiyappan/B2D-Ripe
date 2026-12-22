@@ -58,6 +58,10 @@ Source: the vendor worksheets (`Blueberry - Work Sheet.xlsx`; for the audit, `Bl
 
 Sixty images (35 smartphone photographs from 18 of the 46 smartphone capture groups, and 25 consecutive retained frames of the first handheld video) were re-annotated from the raw images by a separate team. Berries were matched between the two annotations by optimal assignment at mask IoU ≥ 0.5. All results are before any adjudication; full results are in `annotation_audit/agreement_summary.json`.
 
+Disagreements were not adjudicated and no released label was changed as a result of the audit (0 corrections). The released polygons, masks and counts are the original QC-approved annotation, with only the 15 duplicate polygons removed. The re-annotation is released alongside it, so the 60 images can be used as doubly annotated data. `scripts/annotation_agreement.py` in the code repository recomputes `annotation_audit/agreement_summary.json` and the full class-confusion matrix of the two annotations from the released files. Pixel IoUs are computed on semantic maps rasterised from both sets of polygons (as for the v2 masks) and resized to 512 x 512.
+
+Over-ripe disagreements are almost all with fully ripe. Of the 150 berries labelled over-ripe in the original annotation, 101 were matched in the re-annotation (36 over-ripe, 64 fully ripe, 1 pink-turns-purple) and 49, all in video frames, were not drawn. Of the 113 matched berries that the re-annotation labelled over-ripe, 65 were fully ripe in the original. The confusion is nearly symmetric (64 versus 65), so it reflects an ambiguous stage boundary rather than a bias of one team. With the two ripe stages merged, positive agreement is 0.96.
+
 | Measure | Smartphone | Video frames | All |
 |---|---|---|---|
 | Original berries found again | 86.1% | 69.0% | 74.9% |
@@ -69,7 +73,7 @@ Positive agreement per class: green immature 0.99, fully ripe 0.89, pale pink 0.
 
 ## 6. Known limits of the labels
 
-- **Fully ripe versus over-ripe** is the least reproducible decision (positive agreement 0.34). Report over-ripe results against this ceiling, and consider also scoring with the two ripe stages merged.
+- **Fully ripe versus over-ripe** is the least reproducible decision (positive agreement 0.34). Report over-ripe results alongside this agreement, and consider also scoring with the two ripe stages merged. Inter-annotator agreement is a reference for label noise, not a strict upper bound: a model trained and tested on labels from one team can learn that team's conventions and agree with the test labels more closely than a second team does.
 - **Very small berries in dense frames** are where the two annotation teams disagree most: the second team drew on average 42 fewer berries per video frame. Release v2 flags berries whose equivalent diameter is below 1% of the image's long side (`small` in `metadata/instance_table.csv`, 19.5% of berries), and gives counts with and without them.
 - **Duplicates:** 15 probable duplicate polygons in the delivered annotation are listed in `instance_table.csv` (`probable_duplicate_of`) and excluded from all v2 masks, counts and exports.
 - **Colour:** ripeness is judged by colour on images from different cameras with automatic white balance and no colour reference. Stage boundaries may shift slightly between sources.

@@ -26,7 +26,7 @@ Install a PyTorch build that matches your GPU/CPU environment if needed.
 
 ## 2. Download The Dataset
 
-The dataset accompanies a Data Descriptor that is currently under consideration at *Scientific Data*. Until the article is published, the data are available on request from the corresponding author, Yusra Abdulrahman (yusra.abdulrahman@ku.ac.ae). After publication, release v2.0 will be openly available on Figshare under a CC BY 4.0 licence, and its DOI will be added here.
+Release v2.0 is openly available on Figshare under a CC BY 4.0 licence: https://doi.org/10.6084/m9.figshare.35249137.
 
 Recommended extraction location:
 
